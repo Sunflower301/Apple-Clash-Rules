@@ -1,4 +1,5 @@
-# Classical YAML. iCloud sync + App Store + system updates; apply after inline AI/Relay exceptions.
+# Narrow download/update exceptions. Must precede broad Apple-Proxy provider.
+# Classical YAML provider; no policy in payload.
 payload:
 - DOMAIN-SUFFIX,itunes.apple.com
 - DOMAIN-SUFFIX,apps.apple.com
@@ -22,20 +23,3 @@ payload:
 - DOMAIN,swscan.apple.com
 - DOMAIN,updates-http.cdn-apple.com
 - DOMAIN,updates.cdn-apple.com
-- DOMAIN-SUFFIX,icloud.com
-- DOMAIN-SUFFIX,icloud.com.cn
-- DOMAIN-SUFFIX,icloud-content.com
-- DOMAIN-SUFFIX,apple-cloudkit.com
-- DOMAIN-SUFFIX,apple-livephotoskit.com
-- DOMAIN-SUFFIX,apzones.com
-- DOMAIN-SUFFIX,me.com
-- DOMAIN-SUFFIX,icloud.apple.com
-- DOMAIN-SUFFIX,gc.apple.com
-- DOMAIN-SUFFIX,iwork.apple.com
-- DOMAIN-SUFFIX,push.apple.com
-- DOMAIN,gdmf-ados.apple.com
-- DOMAIN,gsra.apple.com
-- DOMAIN,cds.apple.com
-- DOMAIN,ocsp2.apple.com
-- DOMAIN,app-site-association.cdn-apple.com
-- DOMAIN,app-site-association.networking.apple
