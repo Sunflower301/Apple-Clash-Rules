@@ -1,0 +1,9 @@
+# Optional Apple TV media endpoints; MUST be evaluated before Apple-Direct
+# Partial list; other CDN/media connections may be observed in client logs
+DOMAIN-SUFFIX,tv.apple.com
+DOMAIN-SUFFIX,appletv.com
+DOMAIN-SUFFIX,appletvapp.apple
+DOMAIN,hls-amt.itunes.apple.com
+DOMAIN,hls-svod.itunes.apple.com
+DOMAIN,hls.itunes.apple.com
+DOMAIN,play-edge.itunes.apple.com
