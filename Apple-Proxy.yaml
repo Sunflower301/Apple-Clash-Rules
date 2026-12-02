@@ -1,0 +1,38 @@
+# Apple routing | Mihomo classical YAML | 2026-12-02
+# RULE-SET,AppleProxy,Apple-Proxy must precede RULE-SET,AppleDirect,DIRECT.
+payload:
+  # Siri / Apple Intelligence (Apple official)
+  - DOMAIN,guzzoni.apple.com
+  - DOMAIN-SUFFIX,smoot.apple.com
+  - DOMAIN,apple-relay.cloudflare.com
+  - DOMAIN,apple-relay.fastly-edge.com
+  - DOMAIN,cp4.cloudflare.com
+  - DOMAIN,apple-relay.apple.com
+  # iCloud Private Relay (official hosts + previous DNS aliases)
+  - DOMAIN,mask-api.fe.apple-dns.net
+  - DOMAIN,mask-api.icloud.com
+  - DOMAIN,mask-t.apple-dns.net
+  - DOMAIN,mask.apple-dns.net
+  - DOMAIN,mask.icloud.com
+  - DOMAIN,mask-h2.icloud.com
+  - DOMAIN,apple-relay.mask.apple-dns.net
+  # Apple News (community endpoints)
+  - DOMAIN-SUFFIX,apple.news
+  - DOMAIN,news-assets.apple.com
+  - DOMAIN,news-client.apple.com
+  - DOMAIN,news-client-search.apple.com
+  - DOMAIN,news-edge.apple.com
+  - DOMAIN,news-events.apple.com
+  - DOMAIN,news-todayconfig-edge.apple.com
+  - DOMAIN,news-app-events.apple.com
+  - DOMAIN,news-sports-events.apple.com
+  - DOMAIN,newsletter-edge.apple.com
+  # Apple TV / Fitness+ (community endpoints; may also carry shared media)
+  - DOMAIN-SUFFIX,tv.apple.com
+  - DOMAIN-SUFFIX,appletv.com
+  - DOMAIN-SUFFIX,appletvapp.apple
+  - DOMAIN,hls-amt.itunes.apple.com
+  - DOMAIN,hls-svod.itunes.apple.com
+  - DOMAIN,hls.itunes.apple.com
+  - DOMAIN,play-edge.itunes.apple.com
+  - DOMAIN,amp-api.fitness.apple.com
