@@ -1,20 +1,20 @@
-# Apple routing | Mihomo classical YAML | 2026-12-02
-# RULE-SET,AppleProxy,Apple-Proxy must precede RULE-SET,AppleDirect,DIRECT.
+# Classical YAML rule-provider. Log-based revision 2026-12-03.
+# Apple-Proxy must precede DIRECT; no policy names in payload.
 payload:
-  # App Store / app downloads / media store (proxy exceptions must precede this provider)
+  # App Store and downloads
   - DOMAIN-SUFFIX,itunes.apple.com
   - DOMAIN-SUFFIX,apps.apple.com
   - DOMAIN-SUFFIX,mzstatic.com
   - DOMAIN-SUFFIX,appstore.com
   - DOMAIN-SUFFIX,itunes.com
-  # Normal Apple services: software updates, account, push, Maps, iCloud and DNS
+
+  # Remaining Apple services (must be evaluated AFTER Apple-Proxy)
   - DOMAIN-SUFFIX,apple.com
   - DOMAIN-SUFFIX,apple.com.cn
   - DOMAIN-SUFFIX,cdn-apple.com
   - DOMAIN-SUFFIX,icloud.com
   - DOMAIN-SUFFIX,icloud.com.cn
   - DOMAIN-SUFFIX,icloud-content.com
-  - DOMAIN-SUFFIX,apple-cloudkit.com
   - DOMAIN-SUFFIX,apple-livephotoskit.com
   - DOMAIN-SUFFIX,apzones.com
   - DOMAIN-SUFFIX,apple-dns.net
