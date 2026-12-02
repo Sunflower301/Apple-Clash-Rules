@@ -1,52 +1,39 @@
-# Classical YAML rule-provider. Log-based revision 2026-12-03.
-# Apple-Proxy must precede DIRECT; no policy names in payload.
+# Classical YAML. Apply after DIRECT, with the inline AI/Relay exceptions first.
 payload:
-  # Siri / Apple Intelligence (Apple network documentation)
-  - DOMAIN,guzzoni.apple.com
-  - DOMAIN,api-siri-prod.apple.com
-  - DOMAIN,guzzoni.smoot.apple.com
-  - DOMAIN-SUFFIX,smoot.apple.com
-  - DOMAIN,apple-relay.cloudflare.com
-  - DOMAIN,apple-relay.fastly-edge.com
-  - DOMAIN,cp4.cloudflare.com
-  - DOMAIN-SUFFIX,apple-relay.apple.com
-
-  # Experimental shared endpoints (community reports; may affect Maps and iCloud)
-  - DOMAIN-SUFFIX,siri.apple.com
-  - DOMAIN-SUFFIX,ls.apple.com
-  - DOMAIN,gateway.icloud.com
-  - DOMAIN-SUFFIX,apple-cloudkit.com
-  - DOMAIN,eligibility.apple.com
-  - DOMAIN-SUFFIX,eligibility.apple
-  - DOMAIN,apple-relay.akamaized.net
-
-  # Private Relay
-  - DOMAIN,mask-api.fe.apple-dns.net
-  - DOMAIN,mask-api.icloud.com
-  - DOMAIN,mask-t.apple-dns.net
-  - DOMAIN,mask.apple-dns.net
-  - DOMAIN,mask.icloud.com
-  - DOMAIN,mask-h2.icloud.com
-  - DOMAIN,apple-relay.mask.apple-dns.net
-
-  # Apple News
-  - DOMAIN-SUFFIX,apple.news
-  - DOMAIN,news-assets.apple.com
-  - DOMAIN,news-client.apple.com
-  - DOMAIN,news-client-search.apple.com
-  - DOMAIN,news-edge.apple.com
-  - DOMAIN,news-events.apple.com
-  - DOMAIN,news-todayconfig-edge.apple.com
-  - DOMAIN,news-app-events.apple.com
-  - DOMAIN,news-sports-events.apple.com
-  - DOMAIN,newsletter-edge.apple.com
-
-  # Apple TV and Fitness (shared CDN may remain direct)
-  - DOMAIN-SUFFIX,tv.apple.com
-  - DOMAIN-SUFFIX,appletv.com
-  - DOMAIN-SUFFIX,appletvapp.apple
-  - DOMAIN,hls-amt.itunes.apple.com
-  - DOMAIN,hls-svod.itunes.apple.com
-  - DOMAIN,hls.itunes.apple.com
-  - DOMAIN,play-edge.itunes.apple.com
-  - DOMAIN,amp-api.fitness.apple.com
+- DOMAIN,api-siri-prod.apple.com
+- DOMAIN,guzzoni.apple.com
+- DOMAIN,guzzoni.smoot.apple.com
+- DOMAIN,siri-api.apple.com
+- DOMAIN,gateway.icloud.com
+- DOMAIN,gspe1-ssl.ls.apple.com
+- DOMAIN,apple-relay.cloudflare.com
+- DOMAIN,apple-relay.fastly-edge.com
+- DOMAIN,cp4.cloudflare.com
+- DOMAIN,apple-relay.apple.com
+- DOMAIN,apple-relay.akamaized.net
+- DOMAIN,mask-api.icloud.com
+- DOMAIN-SUFFIX,smoot.apple.com
+- DOMAIN-SUFFIX,siri.apple.com
+- DOMAIN-SUFFIX,ls.apple.com
+- DOMAIN,hls-amt.itunes.apple.com
+- DOMAIN,hls-svod.itunes.apple.com
+- DOMAIN,hls.itunes.apple.com
+- DOMAIN,play-edge.itunes.apple.com
+- DOMAIN-SUFFIX,apple.com
+- DOMAIN-SUFFIX,apple.com.cn
+- DOMAIN-SUFFIX,apple-dns.net
+- DOMAIN-SUFFIX,cdn-apple.com
+- DOMAIN-SUFFIX,apple-mapkit.com
+- DOMAIN-SUFFIX,aaplimg.com
+- DOMAIN-SUFFIX,apple.co
+- DOMAIN-SUFFIX,apple.news
+- DOMAIN-SUFFIX,appletv.com
+- DOMAIN-SUFFIX,apple
+- DOMAIN,mask.icloud.com
+- DOMAIN,mask-h2.icloud.com
+- DOMAIN,mask-api.fe.apple-dns.net
+- DOMAIN,mask-t.apple-dns.net
+- DOMAIN,mask.apple-dns.net
+- DOMAIN,apple-relay.mask.apple-dns.net
+- DOMAIN,eligibility.apple.com
+- DOMAIN-SUFFIX,eligibility.apple
