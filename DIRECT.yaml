@@ -1,25 +1,89 @@
-# Narrow download/update exceptions. Must precede broad Apple-Proxy provider.
-# Classical YAML provider; no policy in payload.
+# Mihomo / Clash Mi | classical YAML | 2026-12-03
+# Place RULE-SET,Apple-Proxy,Apple-Proxy before RULE-SET,DIRECT,DIRECT.
 payload:
-- DOMAIN-SUFFIX,itunes.apple.com
-- DOMAIN-SUFFIX,apps.apple.com
-- DOMAIN-SUFFIX,mzstatic.com
-- DOMAIN-SUFFIX,appstore.com
-- DOMAIN-SUFFIX,itunes.com
-- DOMAIN-SUFFIX,apps-marketplace.apple.com
-- DOMAIN,appldnld.apple.com
-- DOMAIN,appldnld.apple.com.edgesuite.net
-- DOMAIN,gdmf.apple.com
-- DOMAIN,gg.apple.com
-- DOMAIN,gs.apple.com
-- DOMAIN,ig.apple.com
-- DOMAIN,mesu.apple.com
-- DOMAIN,oscdn.apple.com
-- DOMAIN,osrecovery.apple.com
-- DOMAIN,skl.apple.com
-- DOMAIN,swcdn.apple.com
-- DOMAIN,swdist.apple.com
-- DOMAIN,swdownload.apple.com
-- DOMAIN,swscan.apple.com
-- DOMAIN,updates-http.cdn-apple.com
-- DOMAIN,updates.cdn-apple.com
+  # 15. iCloud 照片、云盘、备份及同步
+  - DOMAIN-SUFFIX,icloud.com
+  - DOMAIN-SUFFIX,icloud.com.cn
+  - DOMAIN-SUFFIX,icloud.apple.com
+  - DOMAIN-SUFFIX,icloud-content.com
+  - DOMAIN-SUFFIX,apple-cloudkit.com
+  - DOMAIN-SUFFIX,apple-livephotoskit.com
+  - DOMAIN-SUFFIX,apzones.com
+  - DOMAIN-SUFFIX,iwork.apple.com
+  - DOMAIN-SUFFIX,gc.apple.com
+  - DOMAIN-SUFFIX,me.com
+
+  # 16. iCloud 邮件
+  - DOMAIN,imap.mail.me.com
+  - DOMAIN,smtp.mail.me.com
+  - DOMAIN,imap.mail.icloud.com
+  - DOMAIN,smtp.mail.icloud.com
+
+  # 17. APNs / iMessage / FaceTime
+  - DOMAIN-SUFFIX,push.apple.com
+  - DOMAIN-SUFFIX,ess.apple.com
+  - DOMAIN-SUFFIX,ids.apple.com
+  - DOMAIN-SUFFIX,identity.apple.com
+  - DOMAIN,init.ess.apple.com
+
+  # 18. App Store 下载及应用更新
+  - DOMAIN-SUFFIX,itunes.apple.com
+  - DOMAIN-SUFFIX,apps.apple.com
+  - DOMAIN-SUFFIX,mzstatic.com
+  - DOMAIN-SUFFIX,appstore.com
+  - DOMAIN-SUFFIX,itunes.com
+  - DOMAIN-SUFFIX,apps-marketplace.apple.com
+
+  # 19. iOS / iPadOS / macOS 系统更新
+  - DOMAIN,appldnld.apple.com
+  - DOMAIN,appldnld.apple.com.edgesuite.net
+  - DOMAIN,gdmf.apple.com
+  - DOMAIN,gdmf-ados.apple.com
+  - DOMAIN,gg.apple.com
+  - DOMAIN,gs.apple.com
+  - DOMAIN,gsra.apple.com
+  - DOMAIN,ig.apple.com
+  - DOMAIN,mesu.apple.com
+  - DOMAIN,oscdn.apple.com
+  - DOMAIN,osrecovery.apple.com
+  - DOMAIN,skl.apple.com
+  - DOMAIN,swcdn.apple.com
+  - DOMAIN,swdist.apple.com
+  - DOMAIN,swdownload.apple.com
+  - DOMAIN,swscan.apple.com
+  - DOMAIN,updates.cdn-apple.com
+  - DOMAIN,updates-http.cdn-apple.com
+  - DOMAIN,cds.apple.com
+
+  # 20. Apple 证书及安全验证
+  - DOMAIN,ocsp.apple.com
+  - DOMAIN,ocsp2.apple.com
+  - DOMAIN,crl.apple.com
+  - DOMAIN,certs.apple.com
+  - DOMAIN,valid.apple.com
+  - DOMAIN,ppq.apple.com
+
+  # 21. Apple 网络连接检测及时间同步
+  - DOMAIN,captive.apple.com
+  - DOMAIN,time.apple.com
+  - DOMAIN,time-ios.apple.com
+  - DOMAIN,time-macos.apple.com
+
+  # 22. Apple 应用关联及基础服务
+  - DOMAIN,app-site-association.cdn-apple.com
+  - DOMAIN,app-site-association.networking.apple
+  - DOMAIN,lcdn-locator.apple.com
+  - DOMAIN,cl4-cn.apple.com
+  - DOMAIN,ipcdn.apple.com
+  - DOMAIN,xp.apple.com
+
+  # 23. 其他 Apple 常规服务兜底
+  - DOMAIN-SUFFIX,apple.com
+  - DOMAIN-SUFFIX,apple.com.cn
+  - DOMAIN-SUFFIX,apple-dns.net
+  - DOMAIN-SUFFIX,cdn-apple.com
+  - DOMAIN-SUFFIX,aaplimg.com
+  - DOMAIN-SUFFIX,apple-mapkit.com
+  - DOMAIN-SUFFIX,apple.co
+  - DOMAIN-SUFFIX,apple
+
