@@ -1,93 +1,49 @@
-# Mihomo / Clash Mi | classical YAML | 2026-12-03
-# Place RULE-SET,Apple-Proxy,Apple-Proxy before RULE-SET,DIRECT,DIRECT.
 payload:
-  # 01. Siri AI 核心服务（最高优先级）
+  # Siri / Apple Intelligence
   - DOMAIN,api-siri-prod.apple.com
-  - DOMAIN,siri-api.apple.com
-  - DOMAIN,appleintelligence.apple.com
   - DOMAIN,guzzoni.apple.com
+  - DOMAIN,siri-api.apple.com
   - DOMAIN-SUFFIX,siri.apple.com
   - DOMAIN-SUFFIX,smoot.apple.com
-  - DOMAIN-SUFFIX,siri.com
-
-  # 02. Siri AI 动态 CDN
-  - 'DOMAIN-REGEX,^seed-siri-apple-com-[a-z0-9-]+\.v\.aaplimg\.com$'
-  - DOMAIN-KEYWORD,seed-siri-apple-com
-
-  # 03. Apple Intelligence 资格及初始化
   - DOMAIN,eligibility.apple.com
   - DOMAIN-SUFFIX,eligibility.apple
-  - DOMAIN-KEYWORD,apple-intelligence
-  - DOMAIN-KEYWORD,appleintelligence
+  - 'DOMAIN-REGEX,^seed-siri-apple-com-[a-z0-9-]+\.v\.aaplimg\.com$'
 
-  # 04. Private Cloud Compute 私有云计算
+  # Private Cloud Compute / Extensions
   - DOMAIN,apple-relay.apple.com
   - DOMAIN,apple-relay.cloudflare.com
   - DOMAIN,apple-relay.fastly-edge.com
   - DOMAIN,apple-relay.akamaized.net
-  - DOMAIN,apple-carry-relay.cloudflare.com
   - DOMAIN,cp4.cloudflare.com
-  - DOMAIN,apple-relay.mask.apple-dns.net
-  - DOMAIN-KEYWORD,apple-relay
-  - DOMAIN-KEYWORD,apple-carry-relay
 
-  # 05. Siri AI 与 iCloud 共享入口
+  # Shared endpoints: proxy during troubleshooting
   - DOMAIN,gateway.icloud.com
   - DOMAIN,probe.icloud.com
-  - DOMAIN,pong.icloud.com
-  - DOMAIN,metrics.icloud.com
-  - DOMAIN,apple-native-relay.apple.com
-
-  # 06. Siri 定位及关联配置服务
-  - DOMAIN,gs-loc.apple.com
-  - DOMAIN,gs-loc-cn.apple.com
   - DOMAIN-SUFFIX,ls.apple.com
-  - DOMAIN,wps.apple.com
+  - DOMAIN,entitlements.itunes.apple.com
 
-  # 07. iCloud Private Relay 隐私中继
+  # iCloud Private Relay
   - DOMAIN,mask.icloud.com
   - DOMAIN,mask-h2.icloud.com
   - DOMAIN,mask-api.icloud.com
   - DOMAIN,mask-api.fe.apple-dns.net
-  - DOMAIN,mask-api.fe2.apple-dns.net
   - DOMAIN,mask-t.apple-dns.net
   - DOMAIN,mask.apple-dns.net
-  - 'DOMAIN-REGEX,^mask[a-z0-9-]*\..*apple-dns\.net$'
+  - DOMAIN,apple-relay.mask.apple-dns.net
 
-  # 08. 日志中出现的第三方共享存储
-  # 暂时代理排查，不扩大到整个 Google 或 AWS
-  - DOMAIN-SUFFIX,content-storage-download.googleapis.com
-  - DOMAIN-SUFFIX,content-storage-upload.googleapis.com
-  - DOMAIN,ap-sin-00001.s3.dualstack.ap-southeast-1.amazonaws.com
-
-  # 09. Apple Account 账户及服务授权
+  # Apple Account
   - DOMAIN,account.apple.com
   - DOMAIN,appleid.apple.com
   - DOMAIN,appleid.cdn-apple.com
   - DOMAIN,idmsa.apple.com
   - DOMAIN,gsa.apple.com
-  - DOMAIN,entitlements.itunes.apple.com
 
-  # 10. Siri AI / ChatGPT 扩展
-  - DOMAIN-SUFFIX,openai.com
-  - DOMAIN-SUFFIX,chatgpt.com
-  - DOMAIN-SUFFIX,oaistatic.com
-  - DOMAIN-SUFFIX,oaiusercontent.com
-
-  # 11. Apple News / News+
+  # Apple News
   - DOMAIN-SUFFIX,apple.news
-  - DOMAIN,news-assets.apple.com
-  - DOMAIN,news-client.apple.com
-  - DOMAIN,news-client-search.apple.com
-  - DOMAIN,news-edge.apple.com
-  - DOMAIN,news-events.apple.com
-  - DOMAIN,news-todayconfig-edge.apple.com
-  - DOMAIN,news-app-events.apple.com
-  - DOMAIN,news-sports-events.apple.com
+  - DOMAIN-REGEX,^news-[a-z0-9-]+\.apple\.com$
   - DOMAIN,newsletter-edge.apple.com
-  - 'DOMAIN-REGEX,^news-[a-z0-9-]+\.apple\.com$'
 
-  # 12. Apple TV / Apple TV+
+  # Apple TV / Fitness+
   - DOMAIN-SUFFIX,tv.apple.com
   - DOMAIN-SUFFIX,appletv.com
   - DOMAIN-SUFFIX,appletvapp.apple
@@ -95,11 +51,5 @@ payload:
   - DOMAIN,hls-amt.itunes.apple.com
   - DOMAIN,hls-svod.itunes.apple.com
   - DOMAIN,play-edge.itunes.apple.com
-
-  # 13. Apple Fitness+
-  - DOMAIN-SUFFIX,fitness.apple.com
   - DOMAIN,amp-api.fitness.apple.com
 
-  # 14. Siri 域名补充匹配
-  # 仅匹配 Apple 旗下包含 siri 的主机名
-  - 'DOMAIN-REGEX,^([a-z0-9-]+\.)*[a-z0-9-]*siri[a-z0-9-]*\.apple\.com$'
